@@ -1,0 +1,15 @@
+{
+  "name": "accident-alert-system",
+  "version": "2.0.0",
+  "description": "Real-time accident alert — Arduino → User page → Hospital display",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2",
+    "serialport": "^12.0.0",
+    "@serialport/parser-readline": "^12.0.0"
+  }
+}

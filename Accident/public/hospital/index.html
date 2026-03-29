@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hospital — Accident Alert Display</title>
+  <link rel="stylesheet" href="hospital.css"/>
+</head>
+<body>
+
+  <!-- ── STANDBY SCREEN ── -->
+  <div id="standbyScreen" class="standby-screen">
+    <div class="hospital-badge">
+      <span class="dot"></span>
+      System Online
+    </div>
+    <div class="hospital-icon">🏥</div>
+    <h1>Emergency Alert Display</h1>
+    <p>Monitoring for incoming accident alerts...</p>
+    <div class="last-update" id="lastUpdate">No alerts received yet</div>
+  </div>
+
+  <!-- ── ALERT SCREEN ── -->
+  <div id="alertScreen" class="alert-screen hidden">
+    <div class="alert-flash"></div>
+
+    <div class="alert-content">
+      <div class="siren">🚨</div>
+      <h1 class="alert-title">ACCIDENT REPORTED</h1>
+      <p class="alert-sub">An accident has been detected. Prepare emergency response.</p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="info-label">Time Received</span>
+          <span class="info-value" id="alertTime">—</span>
+        </div>
+        <div class="info-card">
+          <span class="info-label">Trigger Reason</span>
+          <span class="info-value" id="alertReason">—</span>
+        </div>
+        <div class="info-card">
+          <span class="info-label">Status</span>
+          <span class="info-value status-active">ACTIVE</span>
+        </div>
+        <div class="info-card">
+          <span class="info-label">Alert Count</span>
+          <span class="info-value" id="alertCount">1</span>
+        </div>
+      </div>
+
+      <button class="ack-btn" onclick="acknowledge()">✔ Acknowledge &amp; Clear</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="hospital.js"></script>
+</body>
+</html>

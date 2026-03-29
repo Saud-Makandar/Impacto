@@ -1,0 +1,210 @@
+/* ── Reset ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #080a10;
+  color: #f0f0f0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── Standby Screen ── */
+.standby-screen {
+  text-align: center;
+  padding: 40px 24px;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hospital-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0d2e1a;
+  border: 1px solid #1e6640;
+  border-radius: 99px;
+  padding: 6px 18px;
+  font-size: 0.85rem;
+  color: #4ade80;
+  margin-bottom: 32px;
+}
+
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: blink 1.4s infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.1; }
+}
+
+.hospital-icon {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+.standby-screen h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.standby-screen p {
+  color: #555;
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+.last-update {
+  display: inline-block;
+  background: #111320;
+  border: 1px solid #222;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-size: 0.8rem;
+  color: #444;
+}
+
+/* ── Alert Screen ── */
+.alert-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0000;
+  z-index: 10;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Red flashing border effect */
+.alert-flash {
+  position: fixed;
+  inset: 0;
+  border: 6px solid #e53e3e;
+  pointer-events: none;
+  animation: flashBorder 0.8s infinite;
+  z-index: 20;
+}
+
+@keyframes flashBorder {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.1; }
+}
+
+.alert-content {
+  text-align: center;
+  padding: 40px 28px;
+  max-width: 640px;
+  width: 90%;
+  position: relative;
+  z-index: 15;
+}
+
+.siren {
+  font-size: 5rem;
+  animation: sirenPulse 0.6s infinite alternate;
+  margin-bottom: 16px;
+  display: block;
+}
+
+@keyframes sirenPulse {
+  from { transform: scale(1);    filter: drop-shadow(0 0 0px #e53e3e); }
+  to   { transform: scale(1.12); filter: drop-shadow(0 0 24px #e53e3e); }
+}
+
+.alert-title {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fc8181;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  text-shadow: 0 0 40px rgba(252,129,129,0.4);
+  animation: textPulse 1s infinite alternate;
+}
+
+@keyframes textPulse {
+  from { opacity: 1; }
+  to   { opacity: 0.75; }
+}
+
+.alert-sub {
+  color: #aaa;
+  font-size: 1.05rem;
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+
+/* ── Info Grid ── */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.info-card {
+  background: #130000;
+  border: 1px solid #3d0000;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.info-label {
+  font-size: 0.75rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-value {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f0f0f0;
+}
+
+.status-active {
+  color: #fc8181;
+  animation: blink 1s infinite;
+}
+
+/* ── Acknowledge Button ── */
+.ack-btn {
+  background: #276749;
+  color: #f0fff4;
+  border: none;
+  border-radius: 14px;
+  padding: 16px 40px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.1s;
+  letter-spacing: 0.5px;
+}
+
+.ack-btn:hover  { filter: brightness(1.2); }
+.ack-btn:active { transform: scale(0.97); }
+
+/* ── Utility ── */
+.hidden { display: none !important; }

@@ -1,0 +1,242 @@
+/* ── Reset ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #0b0d14;
+  color: #f0f0f0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Monitor Screen ── */
+.monitor-screen {
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0d2e1a;
+  border: 1px solid #1e6640;
+  border-radius: 99px;
+  padding: 6px 18px;
+  font-size: 0.85rem;
+  color: #4ade80;
+  margin-bottom: 32px;
+}
+
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.15; }
+}
+
+.radar {
+  font-size: 5rem;
+  margin: 16px 0 24px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.monitor-screen h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.monitor-screen p {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* ── Overlay ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Popup Card ── */
+.popup {
+  background: #13151f;
+  border: 1px solid #c53030;
+  border-radius: 24px;
+  padding: 36px 28px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 0 80px rgba(197,48,48,0.3);
+  animation: slideUp 0.35s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(28px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.popup-icon { font-size: 2.8rem; margin-bottom: 12px; }
+
+.popup h2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #fc8181;
+  margin-bottom: 6px;
+}
+
+.popup-sub {
+  color: #aaa;
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+/* ── SVG Ring Timer ── */
+.timer-ring-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 12px;
+}
+
+.timer-ring {
+  width: 120px;
+  height: 120px;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #1e2030;
+  stroke-width: 8;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: #f6ad55;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 326.7;   /* 2 * π * 52 */
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear, stroke 0.4s;
+}
+
+.ring-fill.urgent { stroke: #fc8181; }
+
+.timer-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#timerNum {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #f6ad55;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+#timerNum.urgent { color: #fc8181; }
+
+.timer-sec {
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 2px;
+}
+
+.timer-hint {
+  font-size: 0.78rem;
+  color: #555;
+  margin-bottom: 24px;
+}
+
+/* ── Buttons ── */
+.btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-yes, .btn-no {
+  flex: 1;
+  padding: 13px 10px;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+}
+
+.btn-yes { background: #9b2c2c; color: #fff5f5; }
+.btn-no  { background: #1a4731; color: #f0fff4; }
+
+.btn-yes:hover { filter: brightness(1.2); }
+.btn-no:hover  { filter: brightness(1.2); }
+.btn-yes:active, .btn-no:active { transform: scale(0.97); }
+
+/* ── Result Screen ── */
+.result-screen {
+  text-align: center;
+  padding: 40px 24px;
+  max-width: 440px;
+  animation: fadeIn 0.4s ease;
+}
+
+.result-icon { font-size: 4.5rem; margin-bottom: 20px; }
+
+.result-screen h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.result-screen p {
+  color: #888;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.back-btn {
+  background: transparent;
+  border: 1px solid #333;
+  color: #aaa;
+  padding: 10px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.back-btn:hover { background: #1a1d2a; }
+
+/* ── Utility ── */
+.hidden { display: none !important; }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Accident Alert — User</title>
+  <link rel="stylesheet" href="user.css"/>
+</head>
+<body>
+
+  <!-- ── MONITORING SCREEN ── -->
+  <div id="monitorScreen" class="monitor-screen">
+    <div class="badge">
+      <span class="dot"></span>
+      Monitoring active
+    </div>
+    <div class="radar">📡</div>
+    <h1>Accident Alert System</h1>
+    <p>Waiting for signal from your device...</p>
+  </div>
+
+  <!-- ── POPUP OVERLAY ── -->
+  <div id="overlay" class="overlay hidden">
+    <div class="popup">
+      <div class="popup-icon">⚠️</div>
+      <h2>Accident Detected!</h2>
+      <p class="popup-sub">Are you okay? Do you need help?</p>
+
+      <div class="timer-ring-wrap">
+        <svg class="timer-ring" viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="timer-center">
+          <span id="timerNum">60</span>
+          <span class="timer-sec">sec</span>
+        </div>
+      </div>
+
+      <p class="timer-hint">No response = help sent automatically</p>
+
+      <div class="btn-row">
+        <button class="btn-yes" onclick="userYes()">🆘 YES — Send Help</button>
+        <button class="btn-no"  onclick="userNo()">✅ NO — I'm Fine</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RESULT SCREEN ── -->
+  <div id="resultScreen" class="result-screen hidden">
+    <div id="resultIcon" class="result-icon"></div>
+    <h2 id="resultTitle"></h2>
+    <p  id="resultMsg"></p>
+    <button class="back-btn" onclick="goBack()">← Back to monitoring</button>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="user.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Accident Alert System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========================================================
+    MAIN PAGE — Shows while waiting for an accident signal
+  ========================================================= -->
+  <div class="main-screen" id="mainScreen">
+    <div class="status-badge" id="statusBadge">
+      <span class="dot"></span>
+      <span>Monitoring active</span>
+    </div>
+    <h1>Accident Alert System</h1>
+    <p class="subtitle">Connected and listening for signals from your Arduino device.</p>
+    <div class="device-icon">📡</div>
+    <p class="hint">This page will automatically respond when an accident is detected.</p>
+  </div>
+
+  <!-- ========================================================
+    POPUP OVERLAY — Appears when "ACCIDENT" is received
+  ========================================================= -->
+  <div class="overlay" id="overlay">
+    <div class="popup" id="popup">
+
+      <!-- Alert icon -->
+      <div class="alert-icon">⚠️</div>
+
+      <!-- Title and message -->
+      <h2>Accident Detected</h2>
+      <p class="popup-message">Do you need help?</p>
+
+      <!-- Countdown timer -->
+      <div class="timer-box">
+        <span class="timer-label">Auto-sending help in</span>
+        <span class="timer-count" id="timerCount">60</span>
+        <span class="timer-label">seconds</span>
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-row">
+        <button class="btn-yes" id="btnYes" onclick="userConfirmed()">
+          ✅ YES — Send Help
+        </button>
+        <button class="btn-no" id="btnNo" onclick="userCancelled()">
+          ❌ NO — Cancel
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================
+    RESULT SCREEN — Shown after user responds or timer runs out
+  ========================================================= -->
+  <div class="result-screen" id="resultScreen">
+    <div class="result-icon" id="resultIcon"></div>
+    <h2 id="resultTitle"></h2>
+    <p id="resultMessage"></p>
+    <button onclick="resetPage()">← Back to monitoring</button>
+  </div>
+
+  <!-- Socket.io library (loaded from your own server) -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- Your frontend logic -->
+  <script src="script.js"></script>
+
+</body>
+</html>
